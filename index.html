@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PadhaiKeDost</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:linear-gradient(135deg,#667eea,#764ba2,#f093fb);min-height:100vh;padding:15px}
+.card{max-width:480px;margin:auto;background:#fff;border-radius:25px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+h1{text-align:center;color:#6a11cb;font-size:28px}
+.sub{text-align:center;color:#888;margin-bottom:10px}
+.chhotu{text-align:center;font
+<label>Apni Class Chuno:</label>
+<select id="cls">
+<option value="6">Class 6</option>
+<option value="7">Class 7</option>
+<option value="8">Class 8</option>
+<option value="9">Class 9</option>
+<option value="10" selected>Class 10</option>
+</select>
+
+<label>Subject:</label>
+<select id="sub">
+<option>Physics</option>
+<option>Chemistry</option>
+<option>Biology</option>
+<option>Maths</option>
+<option>Hindi</option>
+<option>English</option>
+<option>Computer</option>
+<option>History</option>
+<option>Geography</option>
+</select>
+
+<label>Kitne Minute Padhna Hai?</label>
+<input type="number" id="mins" value="30">
+
+<button class="btn" onclick="makePlan()">✨ Mera Plan Banao</button>
+
+<div id="planBox" class="hidden">
+<h3 style="margin-top:15px">📋 Aaj Ka Plan:</h3>
+<div id="tasks"></div>
+<button class="btn" style="background:#28a745" onclick="finishAll()">🎉 Sab Ho Gaya!</button>
+</div>
+</div>
+<script>
+let coins = parseInt(localStorage.getItem('coins')||0);
+let coinEl = document.getElementById('coin');
+coinEl.innerText = coins;
+document.getElementById('level').innerText = Math.floor(coins/100)+1;
+
+function makePlan(){
+let s = document.getElementById('sub').value;
+let m = document.getElementById('mins').value;
+let c = document.getElementById('cls').value;
+document.getElementById('planBox').classList.remove('hidden');
+document.getElementById('msg').innerText = "Wah! Class "+c+" ka "+s+" - "+m+" min ka plan ban gaya!";
+let t = document.getElementById('tasks');
+t.innerHTML = `
+<div class="task" onclick="this.style.opacity='0.5';addCoin(10)">📖 ${s} ke Notes padho - +10 coins</div>
+<div class="task" onclick="this.style.opacity='0.5';addCoin(15)">✍️ ${s} ke 5 Questions solve karo - +15 coins</div>
+<div class="task" onclick="this.style.opacity='0.5';addCoin(15)">🗣️ Revision karo aur Chhotu ko sunao - +15 coins</div>
+<div class="task" onclick="this.style.opacity='0.5';addCoin(10)">📝 Kal ke test ke liye 1 page likho - +10 coins</div>`;
+}
+
+function addCoin(n){
+coins = coins + n;
+localStorage.setItem('coins', coins);
+coinEl.innerText = coins;
+document.getElementById('level').innerText = Math.floor(coins/100)+1;
+}
+
+function finishAll(){
+addCoin(50);
+document.getElementById('msg').innerText = "Are wah! Tu to Topper nikla! +50 Bonus Coins!";
+alert("🎉🎉 Badhai ho! +50 Coins mil gaye! 🎉🎉");
+}
+</script>
+</body>
+        </html>
